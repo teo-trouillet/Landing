@@ -1,0 +1,31 @@
+Landing — IDE web
+
+Accueil : index.html
+Éditeur : app/index.html
+Pour servir le projet en local, lancez python3 -m http.server 8766 dans ce dossier puis ouvrez http://localhost:8766/app/index.html. Utilisez HTTPS pour un hébergement distant.
+
+Dans Chrome ou Edge sur ordinateur, choisissez Ouvrir un dossier et accordez les permissions pour enregistrer sur le disque. Navigateur désigne une copie locale dans IndexedDB, à exporter depuis Fichier avant d’effacer les données du navigateur. Les dossiers .git et node_modules sont exclus. L’aperçu exécute du HTML/CSS/JS simple. N’exécutez que des projets de confiance.
+
+Modification du code : les sources de l’IDE sont dans app/src. Pour reconstruire ide.js avec Node.js, lancez npm ci puis npm run build dans app. La version compilée est incluse.
+
+Raccourcis et nouvelles fonctions
+Ctrl ou Cmd + P ouvre les fichiers. Ctrl ou Cmd + Maj + P ouvre les commandes. Ctrl ou Cmd + Maj + F recherche dans le projet (150 premiers résultats). Utilisez les flèches puis Entrée.
+Alt + Maj + F formate le document avec Prettier, chargé à la demande. Les formats pris en charge incluent HTML, CSS, JS, TS, JSON, Vue et Markdown. Limite de 1 million de caractères.
+Le contrôle de syntaxe porte sur JS, TS, JSX, TSX, CSS et JSON jusqu’à 500 000 caractères. Cliquez sur l’indicateur pour atteindre l’erreur suivante.
+Les versions précédentes sont limitées à 12 par fichier et un million de caractères cumulés. Les textes de plus de 500 000 caractères ne sont pas archivés. Pour un projet lié au disque, cet historique reste en mémoire pendant la session. Pour les projets du navigateur, il est conservé dans IndexedDB. Exporter le projet ne copie pas son historique.
+Les ZIP sont importés dans un projet du navigateur séparé (180 Mo et 15 000 éléments maximum).
+L’aperçu permet de tester les largeurs de 390, 768 ou 1 366 pixels CSS, avec réduction visuelle automatique pour tenir dans le volet.
+
+Codex dans Landing
+1. Sur un ordinateur équipé de Node.js 20 ou plus récent, installez le client officiel avec npm install -g @openai/codex puis lancez codex login. Connectez votre compte ChatGPT dans le navigateur. Les limites et conditions de votre compte s’appliquent.
+2. À la racine du ZIP décompressé, lancez node landing-codex.mjs dans un terminal. Gardez cette fenêtre ouverte.
+3. Sur le site privé Landing, cliquez sur Extensions dans la barre de gauche ou utilisez Ctrl/Cmd + Maj + X. Collez le code temporaire du terminal et autorisez le navigateur à accéder au réseau local. Ne saisissez jamais une clé OpenAI dans ce champ.
+4. Si le navigateur empêche la connexion au site privé, lancez dans un deuxième terminal à la racine du ZIP python3 -m http.server 8766 --bind 127.0.0.1 et ouvrez http://127.0.0.1:8766/app/index.html. Ouvrez à nouveau votre dossier ou importez une copie. Les projets du navigateur sont distincts pour chaque origine.
+5. Le mode Question accepte une demande seule, un extrait sélectionné ou le fichier texte actif. En mode Modifier, vérifiez le contexte avant d’envoyer. Le nom du fichier et le texte choisi sont transmis au client Codex avec votre demande. Ne transmettez aucun secret. Le code actif est limité à 60 000 caractères. Vous pouvez ajouter des pièces jointes texte (60 Ko au total). Cochez « Joindre les échanges précédents » pour transmettre les échanges de la conversation. Les conversations restent en mémoire, jusqu’à un changement de projet, une déconnexion ou un rechargement. Cliquez sur Voir les changements, puis sur Accepter pour accepter la proposition. L’enregistrement automatique habituel s’applique, y compris sur le disque pour un dossier lié.
+6. Fermez la connexion avec le bouton de réglages de Codex et arrêtez le connecteur avec Ctrl+C dans le terminal. Le code est renouvelé à chaque démarrage du connecteur. La page conserve ce code en mémoire jusqu’à sa fermeture, son rechargement ou la déconnexion.
+Le connecteur écoute uniquement sur 127.0.0.1:47681 et accepte le site privé et les deux origines locales du port 8766. Il utilise codex exec en lecture seule dans un dossier temporaire, hors du dossier de travail. Aucune clé API n’est incluse dans Landing.
+
+Interface
+Activez ou désactivez la minicarte et les ligatures dans Préférences. La minicarte est masquée lorsque la zone de code est trop étroite. Le chemin en haut de l’éditeur permet de retrouver un dossier ou fichier dans l’explorateur. Les séparateurs de panneaux et de console peuvent être déplacés au clavier avec les flèches.
+Les icônes Material Icon Theme et la police JetBrains Mono sont incluses. Voir app/third-party.txt pour les licences.
+Utilisez le connecteur Codex livré avec cette version pour les pièces jointes et les conversations. Remplacez tout ancien connecteur avant de le lancer.
