@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Landing</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="ide.css?v=b8b5d31f86" />
+    <script defer src="ide.js?v=e31eef1fb4"></script>
+  </head>
+  <body class="no-preview">
+    <header>
+      <a class="brand" href="../index.html" title="Accueil Landing"
+        ><img src="../mark.svg" alt="Landing"
+      /></a>
+      <nav aria-label="Menus">
+        <button id="file">Fichier</button><button id="edit">Édition</button
+        ><button id="display">Affichage</button>
+      </nav>
+      <div class="searchSlot">
+        <button id="quick" aria-label="Fichiers et commandes (Ctrl P)">
+          <span>Fichiers et commandes</span><kbd>Ctrl P</kbd>
+        </button>
+        <div id="fileSearch" hidden role="search">
+          <input id="fileQuery" placeholder="Rechercher dans le fichier" autocomplete="off" spellcheck="false" />
+          <output id="findCount" for="fileQuery" aria-live="polite"></output>
+          <button id="findExit" title="Fermer la recherche (Échap)"></button>
+        </div>
+        <div id="findArrows" hidden role="group" aria-label="Résultats de recherche">
+          <button id="findPrev" title="Précédent (Maj + Entrée)"></button>
+          <button id="findNext" title="Suivant (Entrée)"></button>
+        </div>
+      </div>
+      <div class="tools">
+        <button id="save" title="Enregistrer (Ctrl S)"></button
+        ><button id="theme" title="Changer de thème"></button
+        ><button class="primary" id="run" aria-label="Aperçu">Aperçu</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="heading">
+          <span>Explorateur</span
+          ><button id="filter" title="Rechercher dans les fichiers"></button
+          ><button id="refresh" title="Actualiser le dossier"></button>
+        </div>
+        <div class="root">
+          <button id="project"></button
+          ><button id="add" title="Nouveau fichier"></button
+          ><button id="mkdir" title="Nouveau dossier"></button
+          ><button id="more" title="Actions du projet"></button>
+        </div>
+        <button id="dropCopy" hidden>
+          <span>Glissez vos fichiers ici</span>
+          <small>ou importez une copie</small>
+        </button>
+        <div id="tree"></div>
+        <div class="aside-bottom">
+          <button id="folder">Ouvrir un dossier</button
+          ><button id="files">Ouvrir des fichiers</button>
+        </div>
+        <section id="extensionsPanel" aria-label="Extensions" hidden>
+          <div class="heading">
+            <strong>Extensions</strong>
+            <button id="backFiles" title="Retour à l’explorateur"></button>
+            <button id="closeExtensions" title="Masquer le volet"></button>
+          </div>
+          <div class="ext-scroll">
+            <input
+              type="search"
+              id="extFilter"
+              aria-label="Rechercher une extension"
+              placeholder="Rechercher une extension…"
+            />
+            <p id="noExtensions" hidden>Aucune extension trouvée.</p>
+            <div id="codexCard">
+              <div class="ext-name">
+                <span id="codexLogo" aria-hidden="true"></span>
+                <div><strong>Codex</strong><small>OpenAI</small></div>
+                <button
+                  id="enableCodex"
+                  role="switch"
+                  aria-label="Activer Codex"
+                  aria-checked="true"
+                ></button>
+                <button
+                  id="connection"
+                  title="Configurer Codex"
+                  aria-expanded="true"
+                ></button>
+              </div>
+              <p class="ext-description">
+                Questions sur le code et propositions de modification.
+              </p>
+              <div id="codexState">Non connecté</div>
+              <section id="pairing">
+                <h3>Connecter Codex</h3>
+                <p>
+                  Utilisez votre compte ChatGPT via Codex CLI sur cet
+                  ordinateur. Les limites de votre forfait s’appliquent.
+                </p>
+                <a
+                  href="../landing-codex.mjs"
+                  download="landing-codex.mjs"
+                  id="connector"
+                  >Télécharger le connecteur</a
+                >
+                <details open>
+                  <summary>Installation · Node.js 20+</summary>
+                  <p>
+                    Dans le dossier du téléchargement, lancez ces commandes une
+                    par une.
+                  </p>
+                  <code>npm install -g @openai/codex</code>
+                  <code>codex login</code>
+                  <code>node landing-codex.mjs</code>
+                  <p>
+                    Gardez le terminal ouvert. Autorisez l’accès local si le
+                    navigateur le demande.
+                  </p>
+                </details>
+                <form id="pairForm">
+                  <label for="pairCode">Code affiché par le connecteur</label>
+                  <input
+                    id="pairCode"
+                    type="password"
+                    maxlength="24"
+                    autocomplete="off"
+                    placeholder="Code temporaire"
+                    required
+                  />
+                  <button class="primary">Se connecter</button>
+                </form>
+                <button id="disconnect" class="outline" hidden>
+                  Déconnecter Codex
+                </button>
+              </section>
+              <div id="codexError" role="alert" hidden></div>
+              <section id="conversation" hidden>
+                <div class="codex-bar">
+                  <strong>Assistant</strong
+                  ><button
+                    id="threads"
+                    title="Historique de la session"
+                  ></button
+                  ><button
+                    id="clearChat"
+                    title="Nouvelle conversation"
+                  ></button>
+                </div>
+                <div id="messages" role="log"></div>
+              </section>
+            </div>
+          </div>
+          <form id="composer" hidden>
+            <div class="codex-modes">
+              <button type="button" id="askMode" aria-pressed="true">
+                Question
+              </button>
+              <button type="button" id="editMode" aria-pressed="false">
+                Modifier
+              </button>
+            </div>
+            <label for="scope">Contexte envoyé à Codex</label>
+            <select id="scope">
+              <option value="none">Sans code</option>
+              <option value="selection">Sélection</option>
+              <option value="file">Fichier actif</option>
+            </select>
+            <div id="attachments"></div>
+            <input id="attachFiles" type="file" multiple hidden />
+            <label id="includeHistory"
+              ><input type="checkbox" id="includeThread" /> Joindre les échanges
+              précédents</label
+            >
+            <textarea
+              maxlength="6000"
+              id="instruction"
+              aria-label="Demande à Codex"
+              placeholder="Posez une question à Codex…"
+              rows="3"
+              required
+            ></textarea>
+            <div class="codex-bar">
+              <button id="attach" type="button" title="Joindre du code"></button
+              ><small>Ctrl / ⌘ + Entrée</small
+              ><button class="primary" id="sendCodex">Envoyer</button>
+            </div>
+          </form>
+        </section>
+      </aside>
+      <div class="handle" id="leftHandle"></div>
+      <div id="shade"></div>
+      <section id="workspace">
+        <div class="strip">
+          <button
+            id="sidebar"
+            title="Afficher ou masquer les fichiers"
+          ></button>
+          <button
+            id="compactExtensions"
+            aria-controls="extensionsPanel"
+            title="Extensions"
+          ></button>
+          <span id="homeLabel" hidden>Accueil</span>
+          <div id="tabs"></div>
+          <button id="plus" title="Nouveau fichier"></button>
+        </div>
+        <div id="pathbar" hidden>
+          <div
+            id="crumb"
+            role="navigation"
+            aria-label="Chemin du fichier"
+          ></div>
+          <button id="format" title="Formater le document (Alt Maj F)"></button
+          ><button id="back" title="Annuler"></button
+          ><button id="forward" title="Rétablir"></button
+          ><button id="find" title="Rechercher dans le fichier (Ctrl F)"></button
+          ><button id="versions" title="Historique du fichier"></button
+          ><button id="actions" title="Actions du fichier"></button>
+        </div>
+        <div id="editor" hidden></div>
+        <div id="placeholder" hidden></div>
+      </section>
+      <div class="handle" id="rightHandle"></div>
+      <section id="preview">
+        <div class="strip">
+          <span class="live"></span><strong>Aperçu</strong>
+          <div id="devices"></div>
+          <button id="reload" title="Relancer l’aperçu"></button
+          ><button id="wide" title="Agrandir ou réduire"></button
+          ><button id="hide" title="Fermer l’aperçu"></button>
+        </div>
+        <div class="address">
+          <select id="entry" aria-label="Page à afficher"></select
+          ><span id="dimensions"></span>
+        </div>
+        <div id="stage">
+          <iframe
+            sandbox="allow-scripts"
+            referrerpolicy="no-referrer"
+            title="Résultat du projet"
+          ></iframe>
+        </div>
+        <details id="console">
+          <summary>
+            Console <span></span
+            ><button id="erase" title="Effacer la console"></button>
+          </summary>
+          <div
+            id="consoleGrip"
+            role="separator"
+            aria-label="Hauteur de la console"
+            aria-valuemin="65"
+            tabindex="0"
+          ></div>
+          <pre></pre>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <button id="mode"></button><button id="status"></button
+      ><button id="issues" hidden title="Erreur suivante"></button
+      ><button id="position" title="Aller à la ligne"></button
+      ><button id="indentation" title="Indentation" hidden></button
+      ><span id="encoding">UTF-8</span><span id="language"></span
+      ><button id="help" title="Aide et raccourcis">
+        <span>Aide et raccourcis</span>
+      </button>
+    </footer>
+    <div id="popup" hidden></div>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="dialogTop">
+        <h2 id="dialogTitle"></h2>
+        <button id="cancel" title="Fermer"></button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <input
+      type="file"
+      id="archiveInput"
+      accept=".zip,application/zip"
+      hidden
+    /><input type="file" id="importFiles" multiple hidden /><input
+      type="file"
+      id="importFolder"
+      webkitdirectory
+      multiple
+      hidden
+    />
+    <template id="welcome">
+      <div class="start">
+        <svg class="stack" viewBox="0 0 416 174" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x2=".28" y2="1">
+              <stop stop-color="#759fff" />
+              <stop offset=".52" stop-color="#416fff" />
+              <stop offset="1" stop-color="#1742f1" />
+            </linearGradient>
+            <linearGradient id="edge">
+              <stop stop-color="#3258fb" />
+              <stop offset=".5" stop-color="#608fff" />
+              <stop offset=".51" stop-color="#224bcc" />
+              <stop offset="1" stop-color="#1135d1" />
+            </linearGradient>
+            <linearGradient id="sheet" x2=".7" y2="1">
+              <stop stop-color="var(--bg)" />
+              <stop offset="1" stop-color="var(--sheet)" />
+            </linearGradient>
+            <linearGradient id="guide">
+              <stop stop-color="currentColor" stop-opacity="0" />
+              <stop offset=".5" stop-color="currentColor" />
+              <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+            </linearGradient>
+            <filter id="blur" x="-60%" y="-100%" width="220%" height="300%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+            <path
+              id="tile"
+              d="M-69 -5 -10 -35 Q0 -40 10 -35 L69 -5 Q79 0 69 5 L10 35 Q0 40 -10 35 L-69 5 Q-79 0 -69 -5Z"
+            />
+            <path
+              id="rim"
+              d="M-74 0V6Q-74 8.5 -69 11L-10 41Q0 46 10 41L69 11Q74 8.5 74 6V0Z"
+            />
+            <path id="cross" d="M-4 0H4M0 -4V4" stroke="currentColor" />
+            <g id="layer">
+              <use href="#rim" fill="var(--rim)" stroke="currentColor" />
+              <use href="#tile" fill="url(#sheet)" stroke="currentColor" />
+              <use
+                href="#tile"
+                fill="#204fff"
+                opacity=".24"
+                filter="url(#blur)"
+                transform="translate(0 -8) scale(.94 .86)"
+              />
+            </g>
+          </defs>
+          <g transform="translate(208 87)" stroke-width="1">
+            <path
+              d="M-204 -66 66 71 M-204 5 -67 75 M-66 -73 204 64 M67 -74 204 -5 M204 -66 -66 71 M204 5 67 75 M66 -73 -204 64 M-67 -74 -204 -5"
+              stroke="url(#guide)"
+              opacity=".64"
+            />
+            <g opacity=".9">
+              <use href="#cross" x="-137" y="-32" />
+              <use href="#cross" x="137" y="-32" />
+              <use href="#cross" x="137" y="30" />
+              <use href="#cross" x="-137" y="30" />
+              <path
+                d="M-98 -14V24L0 74L98 24V-14L0 -64Z"
+                stroke="currentColor"
+                stroke-dasharray="3 4"
+              />
+            </g>
+            <use
+              href="#tile"
+              y="43"
+              fill="#2449b1"
+              filter="url(#blur)"
+              opacity=".18"
+            />
+            <use href="#layer" y="30" />
+            <use href="#layer" y="-2" />
+            <g transform="translate(0 -34)">
+              <use href="#rim" fill="url(#edge)" stroke="#1b46ea" />
+              <use href="#tile" fill="url(#glass)" stroke="#386bfe" />
+              <use
+                href="#tile"
+                transform="scale(.97 .95)"
+                stroke="#fff"
+                opacity=".32"
+              />
+              <path
+                transform="matrix(1.95 -.2 .35 1.24 -36 -16)"
+                fill="white"
+                d="M1 27 14 4h6L7 27zm9 0L23 4h6L16 27zm9 0 6-10h6l-6 10z"
+              />
+            </g>
+          </g>
+        </svg>
+        <h2>Bienvenue sur <em>Landing</em></h2>
+        <div class="start-main"></div>
+        <div class="start-links"></div>
+      </div>
+    </template>
+  </body>
+</html>

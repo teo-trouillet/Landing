@@ -1,0 +1,44 @@
+{
+  "name": "landing-ide",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --platform=browser --target=es2022 --loader:.webp=binary --minify --outfile=ide.js && esbuild src/format.js --bundle --platform=browser --target=es2022 --minify --outfile=formatter.js && esbuild src/home.js --bundle --platform=browser --target=es2022 --minify --outfile=../landing.js"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/language-data": "6.5.2",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/theme-one-dark": "6.1.3",
+    "@codemirror/view": "6.44.3",
+    "@lezer/css": "^1.3.9",
+    "@lezer/highlight": "1.2.5",
+    "@lezer/html": "^1.3.14",
+    "@lezer/javascript": "^1.5.8",
+    "@replit/codemirror-indentation-markers": "^6.5.3",
+    "@replit/codemirror-minimap": "^0.5.2",
+    "codemirror": "6.0.2",
+    "culori": "^4.0.2",
+    "diff": "^9.0.0",
+    "dompurify": "^3.5.1",
+    "emmet": "^2.4.11",
+    "fflate": "0.8.4",
+    "highlight.js": "^11.13.0",
+    "idb-keyval": "6.3.0",
+    "lucide": "1.93.0",
+    "marked": "^18.4.2",
+    "papaparse": "^5.7.2",
+    "prettier": "3.10.3",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-javascript": "6.2.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "type": "module"
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing</title>
+  <meta name="description" content="Edit local files, work in folders and preview HTML, CSS and JavaScript with Landing, a browser IDE.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="landing.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58l-.02-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.48-1.34-5.48-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.82 5.63-5.5 5.93.44.38.82 1.11.82 2.24l-.01 3.28c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V3m12 6q0 8-9 9"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-2 0-2-2V4q0-2 2-2h10q2 0 2 2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8L22 5"/></symbol>
+</svg>
+<div class="site">
+  <header>
+    <a class="left brand" href="#top"><img src="mark.svg" alt="" width="31">Landing</a>
+    <nav class="navigation" id="nav" aria-label="Main">
+      <a href="#product" class="nav-roll-link">
+        <span class="nav-roll">
+          <span class="nav-roll-current">Product</span>
+          <span class="nav-roll-next" aria-hidden="true">Product</span>
+        </span>
+      </a>
+      <a href="#features" class="nav-roll-link">
+        <span class="nav-roll">
+          <span class="nav-roll-current">Features</span>
+          <span class="nav-roll-next" aria-hidden="true">Features</span>
+        </span>
+      </a>
+      <a href="#pricing" class="nav-roll-link">
+        <span class="nav-roll">
+          <span class="nav-roll-current">Pricing</span>
+          <span class="nav-roll-next" aria-hidden="true">Pricing</span>
+        </span>
+      </a>
+      <a href="#guide" class="nav-roll-link">
+        <span class="nav-roll">
+          <span class="nav-roll-current">Guide</span>
+          <span class="nav-roll-next" aria-hidden="true">Guide</span>
+        </span>
+      </a>
+    </nav>
+    <a class="right btn" href="app/index.html">Open IDE <svg><use href="#out"/></svg></a>
+    <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </header>
+  <main>
+    <section class="hero" id="product" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 class="title" id="hero-title">Write code. <em>See it live.</em></h1>
+        <p>Open a folder, edit your files and preview your site<br class="wide"> right in your browser.</p>
+        <div class="actions">
+          <a class="btn primary" href="app/index.html">Start coding <svg aria-hidden="true" viewBox="0 -2.5 20 20" class="h-[15px] w-[15px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 14l6.8-6.8 2.55 2.55L18.5 1.5M12 1.5h6.5V8"/></svg></a>
+          <a class="btn" href="https://github.com/teo-trouillet/Deploy"><svg><use href="#github"/></svg> View on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-rectangle">
+        <div class="editor" aria-label="Example project" role="region">
+          <div class="bar">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="files">
+              <button aria-pressed="true" data-file="html"><b class="html">&lt;/&gt;</b> index.html</button>
+              <button aria-pressed="false" data-file="css"><b class="css">#</b> style.css</button>
+              <button aria-pressed="false" data-file="lua"><b class="lua">☾</b> main.lua</button>
+            </div>
+            <button class="tool" id="copy-file" aria-label="Copy code" title="Copy code"><svg><use href="#copy"/></svg></button>
+            <button class="tool" id="zoom" aria-label="Expand editor" title="Expand editor"><svg><use href="#expand"/></svg></button>
+          </div>
+          <div class="code" tabindex="0" aria-label="Source code"><pre></pre></div>
+          <div id="preview" hidden>
+            <h2>Hello, world!</h2><p>My first site is live.</p>
+          </div>
+          <div class="status">
+            <span><svg><use href="#branch"/></svg>main</span>
+            <span class="ready"><i></i>Ready</span>
+            <span role="status" id="feedback"></span>
+            <button id="run" aria-pressed="false"><svg><use href="#play"/></svg>Live preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="stripe"></div>
+    <section id="features">
+      <div class="heading">
+        <div class="label"><svg><use href="#layers"/></svg>Features</div>
+        <h2>A workspace for your web projects</h2>
+      </div>
+      <div class="showcase">
+        <div class="choices">
+<details name="feature" open><summary>Local folders</summary><p>Open a folder in desktop Chrome or Edge. Grant write access to save edits directly on your computer.</p><a href="app/index.html">Open IDE <svg><use href="#arrow"/></svg></a></details>
+<details name="feature" ><summary>Code editing</summary><p>Switch between tabs, complete code as you type, and undo changes independently in each file.</p><a href="app/index.html">Open IDE <svg><use href="#arrow"/></svg></a></details>
+<details name="feature" ><summary>Live preview</summary><p>Edit HTML, CSS and JavaScript together. Watch your preview refresh and check messages in the console.</p><a href="app/index.html">Open IDE <svg><use href="#arrow"/></svg></a></details>
+<details name="feature" ><summary>Browser projects</summary><p>Start with a blank project or import copies of your files. Download a ZIP whenever you want a backup.</p><a href="app/index.html">Open IDE <svg><use href="#arrow"/></svg></a></details>
+</div><div class="stage" aria-live="polite"><div class="panel" ><div class="panel-top"><svg><use href="#layers"/></svg>workspace<i>Explorer</i></div><h3>Project files</h3><ol><li>images / alpes.webp</li><li>index.html</li><li>style.css</li><li>main.js</li></ol></div>
+<div class="panel" hidden><div class="panel-top"><svg><use href="#layers"/></svg>index.html<i>Editor</i></div><h3>Editing shortcuts</h3><ol><li>Ctrl + F   Find and replace</li><li>Ctrl + G   Go to line</li><li>Ctrl + Space   Complete code</li></ol></div>
+<div class="panel" hidden><div class="panel-top"><svg><use href="#layers"/></svg>index.html<i>Preview</i></div><h3>Live preview</h3><ol><li>Read local stylesheets</li><li>Load images from your project</li><li>Run scripts in an isolated frame</li></ol></div>
+<div class="panel" hidden><div class="panel-top"><svg><use href="#layers"/></svg>Browser<i>Storage</i></div><h3>Your workspace</h3><ol><li>Local browser storage</li><li>Automatic saves</li><li>ZIP export</li></ol></div>
+</div></div></section>
+<div class="stripe"></div>
+<section id="pricing">
+  <div class="heading"><div class="label"><svg><use href="#tag"/></svg>Pricing</div>
+  <h2>Free to use</h2><p>All editor features are included. Your project stays on your device.</p></div>
+  <div class="plans">
+    <article><h3>Web IDE</h3><strong>$0</strong><small> / month</small><p>Start with an empty workspace or open a local folder.</p><a href="app/index.html">Open IDE →</a></article>
+    <article><h3>Local editing</h3><strong>Included</strong><p>Choose the files or folder you want Landing to access.</p><a href="#guide">Read the guide →</a></article>
+    <article><h3>Project export</h3><strong>Included</strong><p>Keep a copy of your work as individual files or a ZIP archive.</p><a href="app/index.html">Start editing →</a></article>
+  </div>
+</section>
+<div class="stripe"></div>
+<section id="guide">
+ <div class="label"><svg><use href="#layers"/></svg>Quick guide</div>
+ <h2>Open your first project</h2>
+ <p>Click “Ouvrir un dossier” to work on local files. Look for “Disque local” in the status bar. If you see “Navigateur”, you’re editing a browser copy. Use Fichier → Exporter le projet en ZIP to keep a backup.</p>
+ <a class="btn primary" href="app/index.html">Open IDE <svg><use href="#arrow"/></svg></a>
+</section></main>
+  <footer>
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="25">Landing</a>
+    <a href="app/index.html">Open IDE <svg><use href="#out"/></svg></a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<dialog aria-label="Expanded example project"></dialog>
+<script src="fengari-web.js"></script>
+<script>
+  // Browsers block external Lua on file://. Native scrolling works offline.
+  if (location.protocol !== "file:") {
+    const lua = document.createElement('script');
+    lua.type = 'application/lua';
+    lua.src = 'main.lua';
+    document.body.append(lua);
+  }
+</script>
+</body>
+</html>
